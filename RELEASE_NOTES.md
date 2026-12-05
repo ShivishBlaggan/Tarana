@@ -1,4 +1,4 @@
-# Tarana 1.5.2
+# Tarana 1.5.3
 
 A clean, ad-free Android music player. Local library, streaming, offline downloads, synced lyrics, and a queue that behaves.
 
@@ -12,14 +12,26 @@ Grab `Tarana.apk` from [Releases](../../releases) and install it (allow "install
 
 | | |
 | --- | --- |
-| Version | 1.5.2 (171) |
+| Version | 1.5.3 (172) |
 | Package | `echo.music.iad1tya` |
 | Min Android | 8.0 (API 26) |
 | Target | Android 16 (API 36) |
 | Size | 147.8 MiB |
-| SHA-256 | `c4f806971c28819eac13e2e5351afc3cd91706f28111153f404b33c3f672a9d2` |
+| SHA-256 | `ea9427b5f1f70a381f9cb9da075a0d528efdcf727f257180d78e9caddfd5bb49` |
 
 Verify with `certutil -hashfile Tarana.apk SHA256` on Windows or `sha256sum` on Linux and macOS.
+
+## What's new in 1.5.3
+
+**Listen Together invites work again.**
+
+Room invites were shared as a web link (`https://metroserverx.meowery.eu/listen?code=…`). That host publishes no `assetlinks.json`, so Android never verifies it as an App Link for this app — tapping the link opened a browser on a 404 page and nothing ever reached Tarana. The same link is why joining a friend's room appeared to do nothing.
+
+Invites are now shared as the app's own link, `echomusic://listen?code=…`, which Android hands straight to Tarana with no verification step. Tapping it opens the app and sends a join request to the host; the room code is still readable in the text if you would rather type it in.
+
+Verified on device: a deep link with a live room code reached the app and the host received the join request. Hosting, room creation and the relay connection were already working and are unchanged.
+
+Note: links shared from 1.5.2 and earlier still point at the dead web address, so anyone you invited with an old link needs the room code or a fresh invite.
 
 ## What's inside
 

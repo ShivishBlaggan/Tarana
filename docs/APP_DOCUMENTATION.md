@@ -204,6 +204,18 @@ Related assets: `player_configs.json` (player client configs), `player_dates.jso
 ### 5.7 Listen Together
 - Synchronised group playback: host/guest sessions, playback state broadcast,
   approval flow (`waiting_for_approval` strings), `ListenTogetherActionReceiver` for notification actions.
+- Transport: WebSocket to the relay advertised in `app/server.json`
+  (`EchoMusicApp/Echo-Music` → `wss://metroserverx.meowery.eu/ws`), **protobuf** frames
+  (`MessageCodec`, format `PROTOBUF`, zlib when > 100 bytes and smaller). Message envelope:
+  `Message { string type = 1; bytes payload = 2 }`; e.g. `join_room` payload
+  `{1: room_code, 2: username}`. A JSON body on that socket is answered with
+  `error / invalid_message`.
+- Invite links (1.5.3+): `echomusic://listen?code=CODE`, handled by the custom-scheme filter
+  (`scheme=echomusic host=listen`). Earlier builds shared
+  `https://metroserverx.meowery.eu/listen?code=CODE`; that host serves no `assetlinks.json`
+  and returns 404 on `/listen`, so Android opened it in a browser and the app never saw it.
+  The `https` filter for that host is still declared but unverifiable, so it does not route
+  to the app.
 
 ### 5.8 Cast & remote
 - Google Cast (`com.google.android.gms.cast`), media router, "cast to TV/speaker".
