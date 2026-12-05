@@ -17,7 +17,7 @@ Grab `Tarana.apk` from [Releases](../../releases) and install it (allow "install
 | Min Android | 8.0 (API 26) |
 | Target | Android 16 (API 36) |
 | Size | 147.8 MiB |
-| SHA-256 | `eabbb7c6b9abb73d47a70e933ad82c96fa7b6b8b43e0e0f3d4602a76dca111f3` |
+| SHA-256 | `c4f806971c28819eac13e2e5351afc3cd91706f28111153f404b33c3f672a9d2` |
 
 Verify with `certutil -hashfile Tarana.apk SHA256` on Windows or `sha256sum` on Linux and macOS.
 
